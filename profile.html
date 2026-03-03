@@ -1,0 +1,63 @@
+{% extends 'base.html' %}
+{% block title %}Мій Профіль | Los Pollos{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-4">
+        <div class="card shadow p-4 mb-4">
+            <div class="text-center">
+                <img src="https://ui-avatars.com/api/?name={{ user.nickname }}&background=random" class="rounded-circle mb-3" width="100">
+                <h3>{{ user.nickname }}</h3>
+                <p class="text-muted">{{ user.email }}</p>
+                <hr>
+                <p>Статус: <span class="badge bg-warning text-dark">Постійний клієнт</span></p>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-8">
+        <div class="card shadow p-4">
+            <h3 class="mb-4">📋 Мої замовлення</h3>
+
+            {% if orders %}
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle">
+                        <thead class="table-light">
+                            <tr>
+                                <th>ID</th>
+                                <th>Дата</th>
+                                <th>Страви</th>
+                                <th class="text-center">Дії</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for order in orders %}
+                            <tr>
+                                <td>#{{ order.id }}</td>
+                                <td>{{ order.order_time.strftime('%d.%m %H:%M') }}</td>
+                                <td>
+                                    {% for item, count in order.order_list.items() %}
+                                        <small class="d-block">• {{ item }} (x{{ count }})</small>
+                                    {% endfor %}
+                                </td>
+                                <td class="text-center">
+                                    <form action="{{ url_for('cancel_order', order_id=order.id) }}" method="POST" onsubmit="return confirm('Ви впевнені, що хочете скасувати замовлення?');">
+                                        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+                                        <button type="submit" class="btn btn-sm btn-outline-danger">❌ Скасувати</button>
+                                    </form>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            {% else %}
+                <div class="alert alert-light text-center">
+                    Ви ще нічого не замовляли. <br>
+                    <a href="{{ url_for('menu') }}" class="btn btn-sm btn-pollos mt-2">Перейти до меню</a>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}

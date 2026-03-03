@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Los Pollos Hermanos{% endblock %}</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Luckiest+Guy&family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --pollos-yellow: #ffcc00;
+            --pollos-red: #d32f2f;
+            --pollos-blue: #0047ab;
+            --pollos-sand: #fdf5e6;
+            --pollos-brown: #4a2c2a;
+        }
+
+        body {
+            background-color: var(--pollos-sand);
+            background-image: url('https://www.transparenttextures.com/patterns/aztec.png');
+            color: var(--pollos-brown);
+            font-family: 'Roboto', sans-serif;
+            min-height: 100vh;
+        }
+
+        .navbar {
+            background-color: var(--pollos-red) !important;
+            border-bottom: 5px solid var(--pollos-yellow);
+        }
+
+        .navbar-brand {
+            font-family: 'Luckiest Guy', cursive;
+            font-size: 1.8rem;
+            color: var(--pollos-yellow) !important;
+            text-shadow: 2px 2px var(--pollos-brown);
+        }
+
+        .nav-link {
+            color: white !important;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .nav-link:hover {
+            color: var(--pollos-yellow) !important;
+            transform: scale(1.05);
+        }
+
+        .btn-pollos {
+            background-color: var(--pollos-yellow);
+            color: var(--pollos-brown);
+            font-weight: bold;
+            border: 2px solid var(--pollos-brown);
+        }
+
+        .btn-pollos:hover {
+            background-color: var(--pollos-brown);
+            color: var(--pollos-yellow);
+        }
+
+        .card {
+            border-radius: 15px;
+            border: none;
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-dark mb-4 shadow">
+        <div class="container">
+            <a class="navbar-brand" href="{{ url_for('home') }}">🍗 LOS POLLOS</a>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <div class="navbar-nav ms-auto align-items-center">
+                    <a class="nav-link" href="{{ url_for('home') }}">Головна</a>
+                    <a class="nav-link" href="{{ url_for('menu') }}">🌵 Меню</a>
+
+                    {% if current_user.is_authenticated %}
+                        <a class="nav-link" href="{{ url_for('reservation') }}">📅 Бронювання</a>
+                        <a class="nav-link" href="{{ url_for('cart') }}">🛒 Кошик</a>
+
+                        {% if current_user.nickname == 'Admin' %}
+                            <a class="nav-link text-warning" href="{{ url_for('admin_panel') }}">⭐ Адмін-панель</a>
+                        {% endif %}
+
+                        <a class="nav-link" href="{{ url_for('profile') }}">👤 Профіль ({{ current_user.nickname }})</a>
+                        <a class="nav-link text-light btn btn-outline-light btn-sm ms-lg-2" href="{{ url_for('logout') }}">Вихід</a>
+                    {% else %}
+                        <a class="nav-link" href="{{ url_for('login') }}">Вхід</a>
+                        <a class="nav-link btn btn-pollos btn-sm ms-lg-2" href="{{ url_for('register') }}">Реєстрація</a>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="alert alert-{{ 'danger' if category == 'error' else category }} alert-dismissible fade show shadow-sm" role="alert">
+                        {{ message }}
+                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                    </div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        {% block content %}{% endblock %}
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

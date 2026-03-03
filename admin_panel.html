@@ -1,0 +1,64 @@
+{% extends 'base.html' %}
+{% block title %}Адмін-панель | Los Pollos{% endblock %}
+
+{% block content %}
+<div class="text-center mb-5">
+    <h1 class="display-4 text-danger font-weight-bold">ОФІС ВЛАСНИКА</h1>
+    <p class="lead">Керування мережею Los Pollos Hermanos</p>
+</div>
+
+<div class="row g-4">
+    <div class="col-md-4">
+        <div class="card h-100 shadow border-warning">
+            <div class="card-body text-center">
+                <h3 class="mb-3">🌶 МЕНЮ</h3>
+                <p>Додавання нових страв або редагування наявних позицій.</p>
+                <div class="d-grid gap-2 mt-4">
+                    <a href="{{ url_for('add_position') }}" class="btn btn-warning">➕ Додати страву</a>
+                    <a href="{{ url_for('menu_check') }}" class="btn btn-outline-dark">📝 Редагувати список</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card h-100 shadow border-success">
+            <div class="card-body text-center">
+                <h3 class="mb-3">🍗 ЗАМОВЛЕННЯ</h3>
+                <p>Перегляд активних замовлень їжі від клієнтів.</p>
+                <div class="d-grid mt-4">
+                    <a href="{{ url_for('orders_check') }}" class="btn btn-success">👁 Перевірити замовлення</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card h-100 shadow border-danger">
+            <div class="card-body text-center">
+                <h3 class="mb-3">📅 БРОНЮВАННЯ</h3>
+                <p>Список заброньованих столів та керування ними.</p>
+                <div class="d-grid mt-4">
+                    <a href="{{ url_for('reservations_check') }}" class="btn btn-danger">👁 Список броні</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card h-100 shadow border-primary">
+            <div class="card-body text-center">
+                <h3 class="mb-3">👥 КЛІЄНТИ</h3>
+                <p>Перегляд усіх зареєстрованих користувачів бази.</p>
+                <div class="d-grid mt-4">
+                    <a href="{{ url_for('all_users') }}" class="btn btn-primary">👁 База користувачів</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="text-center mt-5">
+    <a href="{{ url_for('home') }}" class="btn btn-link">← Повернутися на головну</a>
+</div>
+{% endblock %}

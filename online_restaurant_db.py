@@ -1,0 +1,60 @@
+from sqlalchemy import create_engine, String, Integer, ForeignKey, Boolean, DateTime
+from sqlalchemy.orm import Mapped, mapped_column, relationship, sessionmaker, DeclarativeBase
+from sqlalchemy.dialects.postgresql import JSONB
+from datetime import datetime
+from flask_login import UserMixin
+import bcrypt
+
+# Налаштування БД
+PG_USER = "postgres"
+PG_PASSWORD = "your_password"  # СВІЙ ПАРОЛЬ СЮДИ!
+PG_PORT = "5432"
+engine = create_engine(f"postgresql+psycopg2://{PG_USER}:{PG_PASSWORD}@localhost:{PG_PORT}/online_restaurant")
+Session = sessionmaker(bind=engine)
+
+class Base(DeclarativeBase): pass
+
+class Users(Base, UserMixin):
+    __tablename__ = "users"
+    id: Mapped[int] = mapped_column(primary_key=True)
+    nickname: Mapped[str] = mapped_column(String(100), unique=True)
+    password: Mapped[str] = mapped_column(String(200))
+    email: Mapped[str] = mapped_column(String(50), unique=True)
+    reservations = relationship("Reservation", back_populates="user")
+    orders = relationship("Orders", back_populates='user')
+
+    def set_password(self, password: str):
+        self.password = bcrypt.hashpw(password.encode('utf-8'), bcrypt.gensalt()).decode('utf-8')
+    def check_password(self, password: str):
+        return bcrypt.checkpw(password.encode('utf-8'), self.password.encode('utf-8'))
+
+class Menu(Base):
+    __tablename__ = "menu"
+    id: Mapped[int] = mapped_column(primary_key=True)
+    name: Mapped[str] = mapped_column(String)
+    weight: Mapped[str] = mapped_column(String)
+    ingredients: Mapped[str] = mapped_column(String)
+    description: Mapped[str] = mapped_column(String)
+    price: Mapped[int] = mapped_column()
+    active: Mapped[bool] = mapped_column(Boolean, default=True)
+    file_name: Mapped[str] = mapped_column(String)
+
+class Reservation(Base):
+    __tablename__ = "reservation"
+    id: Mapped[int] = mapped_column(primary_key=True)
+    time_start: Mapped[datetime] = mapped_column(DateTime)
+    type_table: Mapped[str] = mapped_column(String(20))
+    user_id: Mapped[int] = mapped_column(ForeignKey('users.id'))
+    user = relationship("Users", back_populates="reservations")
+
+class Orders(Base):
+    __tablename__ = "orders"
+    id: Mapped[int] = mapped_column(primary_key=True)
+    order_list: Mapped[dict] = mapped_column(JSONB)
+    order_time: Mapped[datetime] = mapped_column(DateTime)
+    user_id: Mapped[int] = mapped_column(ForeignKey('users.id'))
+    user = relationship("Users", back_populates="orders")
+
+if __name__ == '__main__':
+    Base.metadata.create_all(engine)
+    print("✅ База даних готова!")

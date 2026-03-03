@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="card shadow p-4">
+    <h2 class="text-center mb-4">📦 КЕРУВАННЯ ЗАМОВЛЕННЯМИ</h2>
+
+    <table class="table table-hover">
+        <thead class="table-dark">
+            <tr>
+                <th>ID</th>
+                <th>Клієнт</th>
+                <th>Час</th>
+                <th>Страви (Кількість)</th>
+                <th>Дії</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for order in orders %}
+            <tr>
+                <td>{{ order.id }}</td>
+                <td>{{ order.user.nickname }}</td>
+                <td>{{ order.order_time.strftime('%H:%M %d.%m') }}</td>
+                <td>
+                    {% for item, count in order.order_list.items() %}
+                        <span class="badge bg-secondary">{{ item }} x{{ count }}</span>
+                    {% endfor %}
+                </td>
+                <td>
+                    <form action="{{ url_for('delete_order', order_id=order.id) }}" method="POST">
+                        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+                        <button class="btn btn-sm btn-danger">Виконано/Видалити</button>
+                    </form>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    <a href="{{ url_for('admin_panel') }}" class="btn btn-link">← В офіс</a>
+</div>
+{% endblock %}

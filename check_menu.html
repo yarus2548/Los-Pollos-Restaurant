@@ -1,0 +1,65 @@
+{% extends 'base.html' %}
+{% block title %}Керування меню{% endblock %}
+
+{% block content %}
+<div class="card shadow p-4">
+    <h2 class="text-center mb-4 text-danger">🌶 РЕДАГУВАННЯ МЕНЮ</h2>
+
+    <div class="table-responsive">
+        <table class="table table-hover align-middle">
+            <thead class="table-dark">
+                <tr>
+                    <th>Фото</th>
+                    <th>Назва</th>
+                    <th>Ціна</th>
+                    <th>Статус</th>
+                    <th class="text-center">Дії</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for pos in all_positions %}
+                <tr>
+                    <td>
+                        <img src="{{ url_for('static', filename='menu/' + pos.file_name) }}"
+                             alt="food" style="width: 50px; height: 50px; object-fit: cover;" class="rounded">
+                    </td>
+                    <td><strong>{{ pos.name }}</strong></td>
+                    <td>{{ pos.price }} грн</td>
+                    <td>
+                        {% if pos.active %}
+                            <span class="badge bg-success">Активна</span>
+                        {% else %}
+                            <span class="badge bg-secondary">Прихована</span>
+                        {% endif %}
+                    </td>
+                    <td class="text-center">
+                        <div class="d-flex justify-content-center gap-2">
+                            <form method="POST">
+                                <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+                                <input type="hidden" name="pos_id" value="{{ pos.id }}">
+                                <button type="submit" name="change_status" class="btn btn-sm btn-outline-primary">
+                                    {{ 'Приховати' if pos.active else 'Активувати' }}
+                                </button>
+                            </form>
+
+                            <form method="POST" onsubmit="return confirm('Видалити страву назавжди?');">
+                                <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+                                <input type="hidden" name="pos_id" value="{{ pos.id }}">
+                                <button type="submit" name="delete_position" class="btn btn-sm btn-danger">
+                                    🗑 Видалити
+                                </button>
+                            </form>
+                        </div>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    <div class="mt-3 d-flex justify-content-between">
+        <a href="{{ url_for('admin_panel') }}" class="btn btn-outline-secondary">← В офіс</a>
+        <a href="{{ url_for('add_position') }}" class="btn btn-pollos">➕ Додати нову страву</a>
+    </div>
+</div>
+{% endblock %}

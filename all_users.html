@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="card shadow">
+    <div class="card-header bg-dark text-white text-center">
+        <h3>Список користувачів системи</h3>
+    </div>
+    <div class="card-body">
+        <table class="table table-hover">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Нікнейм</th>
+                    <th>Email</th>
+                    <th>Роль</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for user in all_users %}
+                <tr>
+                    <td>{{ user.id }}</td>
+                    <td><strong>{{ user.nickname }}</strong></td>
+                    <td>{{ user.email }}</td>
+                    <td>
+                        {% if user.nickname == 'Admin' %}
+                            <span class="badge bg-danger">Власник</span>
+                        {% else %}
+                            <span class="badge bg-info text-dark">Клієнт</span>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        <a href="{{ url_for('admin_panel') }}" class="btn btn-link">Назад в офіс</a>
+    </div>
+</div>
+{% endblock %}

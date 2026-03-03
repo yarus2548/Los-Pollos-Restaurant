@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Активні бронювання</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+
+<body class="bg-light">
+<div class="container mt-5">
+    <div class="card shadow-lg p-4 rounded-4">
+
+        <h2 class="text-center mb-4">⏳ Активні бронювання</h2>
+
+        {% if reservations %}
+        <table class="table table-hover">
+            <thead class="table-dark">
+                <tr>
+                    <th>Дата</th>
+                    <th>Час</th>
+                    <th>Тип столу</th>
+                    <th>Дії</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for reserv in reservations %}
+                <tr>
+                    <td>{{ reserv.time_start.strftime("%d.%m.%Y") }}</td>
+                    <td>{{ reserv.time_start.strftime("%H:%M") }}</td>
+                    <td>{{ reserv.type_table }}</td>
+                    <td>
+                        <a href="{{ url_for('edit_reservation', reservation_id=reserv.id) }}"
+                           class="btn btn-sm btn-warning">
+                            ✏ Редагувати
+                        </a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        {% else %}
+            <div class="alert alert-info text-center">
+                У вас немає активних бронювань
+            </div>
+        {% endif %}
+
+    </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container mt-4">
+    <h2 class="mb-4 text-center font-weight-bold">🛒 ВАШ КОШИК</h2>
+
+    {% if items %}
+        <div class="card shadow">
+            <div class="card-body">
+                <table class="table align-middle">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Страва</th>
+                            <th class="text-center">Ціна</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for item in items %}
+                        <tr>
+                            <td class="fw-bold">{{ item.name }}</td>
+                            <td class="text-center">{{ item.price }} грн</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+                <div class="d-flex justify-content-between align-items-center mt-4">
+                    <h4 class="fw-bold">Разом: <span class="text-danger">{{ total }} грн</span></h4>
+                    <div>
+                        <a href="{{ url_for('clear_cart') }}" class="btn btn-outline-secondary">Очистити</a>
+                        <button class="btn btn-success px-4 fw-bold">ОФОРМИТИ</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    {% else %}
+        <div class="alert alert-info text-center py-5 shadow-sm">
+            <h4>Кошик порожній!</h4>
+            <p>Час додати трохи фірмової курки.</p>
+            <a href="{{ url_for('menu') }}" class="btn btn-warning mt-2 fw-bold">ПЕРЕЙТИ ДО МЕНЮ</a>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

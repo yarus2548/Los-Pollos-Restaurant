@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card shadow p-4">
+            <h2 class="text-center mb-4">Нова мексиканська страва</h2>
+            <form method="POST">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+                <div class="mb-3">
+                    <label class="form-label">Назва страви</label>
+                    <input type="text" name="name" class="form-control" required>
+                </div>
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Ціна (грн)</label>
+                        <input type="number" name="price" class="form-control" required>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Вага (г)</label>
+                        <input type="text" name="weight" class="form-control" required>
+                    </div>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Інгредієнти</label>
+                    <textarea name="ingredients" class="form-control" rows="2" required></textarea>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Опис</label>
+                    <textarea name="description" class="form-control" rows="3"></textarea>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Назва файлу (напр. taco.jpg)</label>
+                    <input type="text" name="file_name" class="form-control">
+                </div>
+                <button type="submit" class="btn btn-primary w-100">ДОДАТИ</button>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

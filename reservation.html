@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+{% block title %}Бронювання столика | Los Pollos{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card shadow-lg border-0 rounded-4 p-4">
+            <div class="text-center mb-4">
+                <h2 class="display-6 fw-bold text-danger">БРОНЮВАННЯ СТОЛУ</h2>
+                <p class="text-muted">Оберіть зручний час у нашому ресторані</p>
+            </div>
+
+            <form method="POST">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+
+                <div class="mb-4">
+                    <label class="form-label fw-bold">📅 Дата та час візиту</label>
+                    <input type="datetime-local" name="time_start" class="form-control form-control-lg" required>
+                    <small class="text-muted">Ми працюємо з 10:00 до 22:00</small>
+                </div>
+
+                <div class="mb-4">
+                    <label class="form-label fw-bold">👥 Кількість гостей (Тип столу)</label>
+                    <select name="type_table" class="form-select form-select-lg" required>
+                        <option value="1-2">Малий стіл (1-2 особи)</option>
+                        <option value="3-4">Середній стіл (3-4 особи)</option>
+                        <option value="4+">Великий стіл (банкет)</option>
+                    </select>
+                </div>
+
+                <div class="d-grid gap-2">
+                    <button type="submit" class="btn btn-pollos btn-lg">ЗАБРОНЮВАТИ ЗАРАЗ</button>
+                    <a href="{{ url_for('my_reservations') }}" class="btn btn-outline-secondary">Мої активні броні</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+{% block title %}Наше Меню{% endblock %}
+
+{% block content %}
+<h2 class="mb-4">Наше меню</h2>
+<div class="row row-cols-1 row-cols-md-3 g-4">
+    {% for position in all_positions %}
+    <div class="col">
+        <div class="card h-100 shadow-sm">
+            {% if position.file_name %}
+                <img src="{{ url_for('static', filename='menu/' + position.file_name) }}" class="card-img-top" alt="{{ position.name }}" style="height: 200px; object-fit: cover;">
+            {% endif %}
+            <div class="card-body">
+                <h5 class="card-title">{{ position.name }}</h5>
+                <p class="card-text text-muted" style="font-size: 0.9rem;">
+                    {{ position.ingredients | truncate(80) }}
+                </p>
+                <div class="d-flex justify-content-between align-items-center">
+                    <span class="fw-bold fs-5 text-success">{{ position.price }} грн</span>
+                    <a href="{{ url_for('position', name=position.name) }}" class="btn btn-outline-dark btn-sm">Детальніше</a>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

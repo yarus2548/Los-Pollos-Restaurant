@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="row justify-content-center mt-4">
+    <div class="col-md-10">
+        <div class="card shadow p-0 overflow-hidden border-0">
+            <div class="row g-0">
+                <div class="col-md-6">
+                    <img src="{{ url_for('static', filename='menu/' + dish.file_name) }}" class="img-fluid h-100" style="object-fit: cover;" onerror="this.src='https://via.placeholder.com/500x500?text=Food'">
+                </div>
+                <div class="col-md-6 p-5 bg-white">
+                    <h1 class="display-5 fw-bold text-danger">{{ dish.name }}</h1>
+                    <h3 class="text-warning mb-4">{{ dish.price }} грн / {{ dish.weight }}г</h3>
+                    <hr>
+                    <h5 class="fw-bold">СКЛАД:</h5>
+                    <p>{{ dish.ingredients }}</p>
+                    <h5 class="fw-bold mt-4">ПРО СТРАВУ:</h5>
+                    <p class="text-muted">{{ dish.description }}</p>
+
+                    <div class="mt-5">
+                        <a href="{{ url_for('add_to_cart', dish_id=dish.id) }}" class="btn btn-warning btn-lg w-100 fw-bold">ДОДАТИ В КОШИК 🌶️</a>
+                        <a href="{{ url_for('menu') }}" class="btn btn-link w-100 mt-2 text-dark text-decoration-none">← Назад до меню</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
